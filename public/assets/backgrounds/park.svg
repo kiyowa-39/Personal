@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <rect width="1920" height="1080" fill="#bfe6f5"/><rect y="520" width="1920" height="560" fill="#7fc48a"/>
+  <ellipse cx="520" cy="820" rx="440" ry="120" fill="#6fb6d9"/>
+  <path d="M1100 1080 Q1300 800 1920 760 L1920 880 Q1500 900 1400 1080 Z" fill="#e3cfa6"/>
+  
+  <rect x="1462.8" y="279" width="74.39999999999999" height="341" fill="#7b5233"/>
+  <circle cx="1500" cy="186" r="235.6" fill="#3f9b57"/>
+  <circle cx="1326.4" cy="279" r="173.60000000000002" fill="#3f9b57"/>
+  <circle cx="1686" cy="272.79999999999995" r="161.20000000000002" fill="#3f9b57"/>
+  <rect x="208.8" y="294" width="62.4" height="286" fill="#7b5233"/>
+  <circle cx="240" cy="216" r="197.6" fill="#4aa862"/>
+  <circle cx="94.39999999999998" cy="294" r="145.60000000000002" fill="#4aa862"/>
+  <circle cx="396" cy="288.79999999999995" r="135.20000000000002" fill="#4aa862"/>
+  <rect x="874.8" y="329" width="50.4" height="231.00000000000003" fill="#7b5233"/>
+  <circle cx="900" cy="266" r="159.6" fill="#58b56d"/>
+  <circle cx="782.4" cy="329" r="117.60000000000001" fill="#58b56d"/>
+  <circle cx="1026" cy="324.79999999999995" r="109.2" fill="#58b56d"/></svg>

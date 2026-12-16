@@ -1,0 +1,11 @@
+{
+  "assets": [
+    {
+      "id": "school-courtyard",
+      "category": "backgrounds",
+      "source": "https://sekai-stories.pages.dev/REPLACE_WITH_VERIFIED_IMAGE_URL",
+      "destination": "backgrounds/school-courtyard.webp",
+      "credit": "SEKAI Stories / original Project SEKAI asset"
+    }
+  ]
+}

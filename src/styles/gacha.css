@@ -1,0 +1,649 @@
+/* Missions, gifts, gacha, cards and the shared tab bar. */
+:root {
+  --rarity-1: #8fa3c7;
+  --rarity-2: #5ed6a1;
+  --rarity-3: #ff8fc0;
+  --rarity-4: #ffc94d;
+}
+
+.button--primary {
+  color: var(--color-white);
+  background: linear-gradient(180deg, #3fe0cc, #1fb5c9);
+}
+
+.button--primary:disabled {
+  color: rgba(255, 255, 255, 0.85);
+  background: #6b739c;
+  box-shadow: none;
+  transform: none;
+}
+
+.currency-pill--inline {
+  position: static;
+  transform: none;
+  height: calc(var(--u) * 3.2);
+}
+
+/* ---- tabs ---- */
+.tab-bar {
+  position: relative;
+  display: flex;
+  gap: calc(var(--u) * 1);
+  margin-bottom: calc(var(--u) * 1.6);
+}
+
+.tab-bar--small .tab-bar__tab {
+  padding: calc(var(--u) * 0.4) calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * 1.2);
+}
+
+.tab-bar__tab {
+  position: relative;
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 2);
+  font-size: calc(var(--u) * 1.4);
+  font-weight: 800;
+  font-style: italic;
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: calc(var(--u) * 1);
+}
+
+.tab-bar__tab--active {
+  color: var(--color-navy);
+  background: var(--color-white);
+}
+
+/* ---- mission and gift rows ---- */
+.reward-rows {
+  display: grid;
+  gap: calc(var(--u) * 1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reward-row {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--u) * 18) calc(var(--u) * 12);
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.8);
+  background: rgba(255, 255, 255, 0.1);
+  border-left: calc(var(--u) * 0.5) solid rgba(255, 255, 255, 0.25);
+  border-radius: calc(var(--u) * 1);
+}
+
+.reward-row--claimable {
+  background: rgba(47, 208, 189, 0.2);
+  border-left-color: var(--color-cyan);
+}
+
+.reward-row--claimed {
+  opacity: 0.55;
+}
+
+.reward-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.4);
+}
+
+.reward-row__title {
+  font-size: calc(var(--u) * 1.6);
+}
+
+.reward-row__description,
+.reward-row__progress {
+  font-size: calc(var(--u) * 1.2);
+  opacity: 0.85;
+}
+
+.reward-row__button {
+  justify-self: end;
+  min-width: calc(var(--u) * 11);
+}
+
+.progress-bar {
+  display: block;
+  width: 60%;
+  height: calc(var(--u) * 0.7);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: calc(var(--u) * 0.4);
+}
+
+.progress-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-cyan);
+  border-radius: calc(var(--u) * 0.4);
+  transition: width 0.3s ease;
+}
+
+.reward-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reward-list__item {
+  font-size: calc(var(--u) * 1.2);
+  font-weight: 700;
+  color: #9ff3e8;
+}
+
+/* ---- gacha ---- */
+.gacha-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.gacha-toolbar .currency-pill {
+  color: var(--color-ink);
+}
+
+.banner-view {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--u) * 24);
+  gap: calc(var(--u) * 2.4);
+}
+
+.banner-view__main,
+.banner-view__side {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1);
+}
+
+.banner-view__side {
+  padding: calc(var(--u) * 1.6);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: calc(var(--u) * 1.2);
+  align-self: start;
+}
+
+.banner-view__heading {
+  margin: 0;
+  font-size: calc(var(--u) * 1.4);
+}
+
+.banner-view__description,
+.banner-view__note {
+  margin: 0;
+  font-size: calc(var(--u) * 1.25);
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+.banner-view__featured {
+  display: flex;
+  gap: calc(var(--u) * 1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.banner-view__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.8);
+}
+
+.banner-view__cost {
+  display: block;
+  font-size: calc(var(--u) * 1);
+  font-weight: 700;
+  font-style: normal;
+  opacity: 0.9;
+}
+
+.banner-art {
+  width: 100%;
+  max-height: calc(var(--u) * 22);
+  object-fit: cover;
+  aspect-ratio: 16 / 6;
+  object-fit: cover;
+  border-radius: calc(var(--u) * 1.2);
+  box-shadow: var(--shadow-soft);
+}
+
+.banner-art--fallback {
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--u) * 2.4);
+  font-weight: 800;
+  font-style: italic;
+  background: linear-gradient(120deg, #ff6b9d, #6b5bd6);
+}
+
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(var(--u) * 1.3);
+}
+
+.rates-table th,
+.rates-table td {
+  padding: calc(var(--u) * 0.4) 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rates-table td {
+  text-align: right;
+  font-weight: 800;
+}
+
+.gacha-error {
+  margin: calc(var(--u) * 1.4) 0 0;
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * 1.3);
+  font-weight: 700;
+  background: rgba(229, 72, 107, 0.35);
+  border-radius: calc(var(--u) * 0.8);
+}
+
+/* ---- cards ---- */
+.rarity-stars {
+  font-size: calc(var(--u) * 1.2);
+  letter-spacing: calc(var(--u) * 0.1);
+  color: var(--rarity-1);
+}
+
+.card-tile--rarity-2 .rarity-stars { color: var(--rarity-2); }
+.card-tile--rarity-3 .rarity-stars { color: var(--rarity-3); }
+.card-tile--rarity-4 .rarity-stars { color: var(--rarity-4); }
+
+.card-tile {
+  position: relative;
+  width: calc(var(--u) * 10.5);
+  overflow: hidden;
+  color: var(--color-white);
+  background: #161b3c;
+  border: calc(var(--u) * 0.25) solid var(--rarity-1);
+  border-radius: calc(var(--u) * 0.9);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-tile--rarity-2 { border-color: var(--rarity-2); }
+.card-tile--rarity-3 { border-color: var(--rarity-3); }
+.card-tile--rarity-4 {
+  border-color: var(--rarity-4);
+  box-shadow: 0 0 calc(var(--u) * 1.4) rgba(255, 201, 77, 0.7);
+}
+
+.card-tile__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.card-fallback {
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--u) * 4);
+  font-weight: 800;
+  background: linear-gradient(160deg, #6b739c, #2c335f);
+}
+
+.card-fallback--rarity-4 { background: linear-gradient(160deg, #ffc94d, #c4702a); }
+.card-fallback--rarity-3 { background: linear-gradient(160deg, #ff8fc0, #8a4bd6); }
+.card-fallback--rarity-2 { background: linear-gradient(160deg, #5ed6a1, #2c8a8f); }
+
+.card-tile__footer {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 0.4) calc(var(--u) * 0.7) calc(var(--u) * 0.6);
+  background: rgba(16, 20, 50, 0.95);
+}
+
+.card-tile__name {
+  font-size: calc(var(--u) * 1.05);
+  font-weight: 700;
+}
+
+.card-tile__new,
+.card-tile__copies {
+  position: absolute;
+  top: calc(var(--u) * 0.4);
+  padding: calc(var(--u) * 0.1) calc(var(--u) * 0.6);
+  font-size: calc(var(--u) * 1);
+  font-weight: 900;
+  border-radius: calc(var(--u) * 0.6);
+}
+
+.card-tile__new {
+  left: calc(var(--u) * 0.4);
+  color: var(--color-white);
+  background: var(--color-pink);
+}
+
+.card-tile__copies {
+  right: calc(var(--u) * 0.4);
+  background: rgba(16, 20, 50, 0.85);
+}
+
+.card-tile--hidden {
+  border-color: #4a5280;
+  box-shadow: none;
+}
+
+.card-tile--hidden .card-tile__image {
+  filter: brightness(0) opacity(0.5);
+}
+
+.collection__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, calc(var(--u) * 10.5));
+  gap: calc(var(--u) * 1.4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- pull animation and results ---- */
+.pull-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(40, 48, 100, 0.97), rgba(10, 13, 36, 0.98));
+  animation: fade-in 0.25s ease both;
+}
+
+.pull-burst {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 1);
+  color: var(--rarity-1);
+}
+
+.pull-burst--rarity-2 { color: var(--rarity-2); }
+.pull-burst--rarity-3 { color: var(--rarity-3); }
+.pull-burst--rarity-4 { color: var(--rarity-4); }
+
+.pull-burst__star {
+  font-size: calc(var(--u) * 12);
+  line-height: 1;
+  text-shadow: 0 0 calc(var(--u) * 3) currentColor;
+  animation: burst-spin 1.2s ease-in both;
+}
+
+.pull-burst__text {
+  font-size: calc(var(--u) * 1.6);
+  font-weight: 800;
+  font-style: italic;
+  color: var(--color-white);
+}
+
+.pull-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 1.6);
+  color: var(--color-white);
+}
+
+.pull-results__title {
+  margin: 0;
+  font-size: calc(var(--u) * 2.2);
+  font-style: italic;
+}
+
+.pull-results__new-count {
+  font-size: calc(var(--u) * 1.4);
+  color: var(--color-pink);
+}
+
+.pull-results__grid {
+  display: grid;
+  grid-template-columns: repeat(5, calc(var(--u) * 10.5));
+  gap: calc(var(--u) * 1.2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pull-results__grid--single {
+  grid-template-columns: calc(var(--u) * 16);
+}
+
+.pull-results__grid--single .card-tile {
+  width: calc(var(--u) * 16);
+}
+
+.card-tile--reveal {
+  animation: card-reveal 0.45s ease both;
+}
+
+@keyframes burst-spin {
+  0% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  60% { transform: scale(1.1) rotate(300deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(360deg); opacity: 1; }
+}
+
+@keyframes card-reveal {
+  from { opacity: 0; transform: translateY(calc(var(--u) * 2)) scale(0.6) rotateY(90deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotateY(0); }
+}
+
+/* ---- member archive refinements ---- */
+.collection {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1.2);
+}
+
+.collection__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+}
+
+.collection__summary .archive-count { margin-bottom: calc(var(--u) * 0.25); }
+.collection__copies,
+.collection__result-count {
+  margin: 0;
+  font-size: calc(var(--u) * 1.15);
+  opacity: 0.72;
+}
+
+.collection__completion {
+  width: min(28%, calc(var(--u) * 24));
+  height: calc(var(--u) * 0.8);
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,.17);
+}
+.collection__completion span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-aqua));
+}
+
+.collection__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(calc(var(--u) * 15), calc(var(--u) * 22));
+  gap: calc(var(--u) * 1.2);
+}
+.collection__search,
+.collection__sort {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.35);
+  color: rgba(255,255,255,.8);
+  font-size: calc(var(--u) * 1.05);
+  font-weight: 800;
+}
+.collection__search input,
+.collection__sort select {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--u) * 3.2);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 1);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: calc(var(--u) * 1.2);
+  background: rgba(255,255,255,.95);
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: calc(var(--u) * .7);
+}
+
+.collection__filters,
+.collection__filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * .5);
+}
+.collection__filters { justify-content: space-between; }
+.collection__filter {
+  min-height: calc(var(--u) * 2.7);
+  padding: calc(var(--u) * .45) calc(var(--u) * 1);
+  color: white;
+  font-size: calc(var(--u) * 1.05);
+  font-weight: 800;
+  background: rgba(255,255,255,.11);
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 999px;
+}
+.collection__filter--active {
+  color: var(--color-navy);
+  background: var(--color-aqua);
+  border-color: var(--color-aqua);
+}
+.collection__empty {
+  margin: calc(var(--u) * 4) 0;
+  padding: calc(var(--u) * 3);
+  text-align: center;
+  color: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.07);
+  border-radius: calc(var(--u) * 1);
+}
+
+.banner-view__featured .card-tile { width: calc(var(--u) * 9.5); }
+.banner-view__side { border: 1px solid rgba(255,255,255,.2); }
+.banner-art { object-position: center; }
+
+@media (orientation: portrait) {
+  .collection__controls { grid-template-columns: 1fr; }
+  .collection__filters { align-items: flex-start; flex-direction: column; }
+  .collection__completion { width: 30%; }
+}
+
+@media (max-width: 560px) {
+  .collection__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .collection__grid .card-tile { width: 100%; }
+  .pull-results { max-height: 100%; overflow-y: auto; padding: 5vh 3vw; }
+  .pull-results__grid { grid-template-columns: repeat(2, minmax(0, calc(var(--u) * 13))); }
+}
+
+/* Collection cards are actionable previews, not just static thumbnails. */
+.collection__card-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: calc(var(--u) * 1);
+}
+.collection__card-button .card-tile {
+  transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+}
+.collection__card-button:hover .card-tile,
+.collection__card-button:focus-visible .card-tile {
+  transform: translateY(calc(var(--u) * -.35));
+  filter: brightness(1.08);
+  box-shadow: 0 0 calc(var(--u) * 1.8) rgba(140, 241, 232, .36);
+}
+
+.card-detail-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1600;
+  display: grid;
+  place-items: center;
+  padding: 4%;
+  background: rgba(10, 13, 39, .78);
+  backdrop-filter: blur(8px);
+  animation: fade-in .16s ease both;
+}
+.card-detail {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  gap: calc(var(--u) * 2.2);
+  width: min(68%, 760px);
+  max-height: 88%;
+  overflow: auto;
+  padding: calc(var(--u) * 2.4);
+  color: #292b5d;
+  background: linear-gradient(145deg, #fff, #e9f7ff 72%, #fcecf4);
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: calc(var(--u) * 1.5);
+  box-shadow: 0 1.2cqw 3.5cqw rgba(4, 8, 35, .48);
+  animation: dialog-rise .2s ease both;
+}
+.card-detail__close {
+  position: absolute;
+  top: calc(var(--u) * .7);
+  right: calc(var(--u) * .7);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: max(34px, calc(var(--u) * 3));
+  aspect-ratio: 1;
+  color: #fff;
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1;
+  background: #4b4f91;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.card-detail__art {
+  position: relative;
+  overflow: hidden;
+  align-self: center;
+  border: calc(var(--u) * .3) solid var(--rarity-1);
+  border-radius: calc(var(--u) * .9);
+  box-shadow: 0 .5cqw 1.4cqw rgba(27, 32, 80, .2);
+}
+.card-detail__art--rarity-2 { border-color: var(--rarity-2); }
+.card-detail__art--rarity-3 { border-color: var(--rarity-3); }
+.card-detail__art--rarity-4 { border-color: var(--rarity-4); box-shadow: 0 0 1.2cqw rgba(255, 201, 77, .65); }
+.card-detail__image { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.card-detail__unknown {
+  position: absolute;
+  inset: auto 0 0;
+  padding: .6em;
+  color: #fff;
+  font-size: calc(var(--u) * 1.15);
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-align: center;
+  background: rgba(26, 29, 68, .88);
+}
+.card-detail__info { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * .8); padding-top: calc(var(--u) * 1.4); }
+.card-detail__eyebrow { margin: 0; color: #777aa7; font-size: calc(var(--u) * 1.05); font-weight: 900; letter-spacing: .12em; }
+.card-detail__info h2 { margin: 0; max-width: 90%; font-size: calc(var(--u) * 2.3); line-height: 1.15; }
+.card-detail__info .rarity-stars { font-size: calc(var(--u) * 1.8); }
+.card-detail__metadata { display: grid; width: 100%; gap: calc(var(--u) * .65); margin: calc(var(--u) * .6) 0; }
+.card-detail__metadata div { display: flex; justify-content: space-between; gap: 1em; padding-bottom: calc(var(--u) * .5); border-bottom: 1px solid rgba(67, 73, 135, .16); }
+.card-detail__metadata dt { color: #777aa7; font-size: calc(var(--u) * 1.1); font-weight: 700; }
+.card-detail__metadata dd { margin: 0; font-size: calc(var(--u) * 1.15); font-weight: 900; text-align: right; }
+.card-detail__hint { margin: auto 0 0; color: #65698f; font-size: calc(var(--u) * 1.1); line-height: 1.5; }
+
+@media (orientation: portrait) {
+  .card-detail { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); width: 94%; gap: 12px; padding: 16px; }
+  .card-detail__info { padding-top: 22px; }
+  .card-detail__info h2 { font-size: 18px; }
+  .card-detail__eyebrow, .card-detail__metadata dt, .card-detail__metadata dd, .card-detail__hint { font-size: 11px; }
+  .card-detail__info .rarity-stars { font-size: 16px; }
+}

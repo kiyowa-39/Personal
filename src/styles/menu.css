@@ -1,0 +1,402 @@
+/* Right-half tile menu. The panel is translucent so the home HUD, bottom navigation
+   and scene stay faintly visible behind the tiles. */
+
+.menu-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: linear-gradient(90deg, rgba(12, 16, 48, 0.02), rgba(12, 16, 48, 0.12));
+  animation: fade-in 0.2s ease both;
+}
+
+.menu-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 49%;
+  display: flex;
+  padding: 7.2cqh 2.35cqw 6.1cqh;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(119, 130, 221, 0.2), transparent 38%),
+    linear-gradient(145deg, rgba(39, 43, 91, 0.82), rgba(45, 43, 91, 0.76) 52%, rgba(35, 40, 83, 0.84));
+  border-left: 1px solid rgba(219, 224, 255, 0.42);
+  box-shadow: -1.4cqw 0 3.4cqw rgba(9, 12, 39, 0.36);
+  backdrop-filter: blur(5px) saturate(1.1);
+}
+
+.menu-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.17;
+  background:
+    linear-gradient(135deg, transparent 0 72%, rgba(255, 255, 255, 0.14) 72.2% 72.6%, transparent 72.8%),
+    repeating-linear-gradient(135deg, transparent 0 38px, rgba(255, 255, 255, 0.045) 39px 40px);
+}
+
+.menu-grid {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.82cqw;
+  animation: menu-in 0.22s ease-out both;
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateX(2cqw); }
+}
+
+.menu-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 0.82cqw;
+}
+
+.menu-row--tall { flex-grow: 1.12; }
+
+/* ---- tiles ---- */
+
+.menu-tile {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+  color: var(--color-navy);
+  border-radius: calc(var(--u) * 0.72);
+  filter: drop-shadow(0 0.28cqw 0.45cqw rgba(12, 15, 49, 0.19));
+  transition: transform 0.1s, filter 0.15s;
+}
+
+/* A large tile equals two small tiles plus the gap between them. */
+.menu-tile--large { flex: 2 1 1.1cqw; }
+
+.menu-tile__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(145deg, #f7f4ff, #e4e5f7 72%, #dfe9f7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(76, 83, 145, 0.12),
+    0 0.22cqw 0.55cqw rgba(11, 16, 51, 0.16);
+}
+
+.menu-tile__face::before {
+  content: "";
+  position: absolute;
+  right: -8%;
+  top: -28%;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+}
+
+.menu-tile__face::after {
+  content: "";
+  position: absolute;
+  right: -5%;
+  bottom: -42%;
+  width: 76%;
+  height: 88%;
+  transform: rotate(-23deg);
+  border-radius: 48% 0 0 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(177, 190, 239, 0.18));
+}
+
+.menu-tile__orb {
+  position: absolute;
+  z-index: 0;
+  right: 12%;
+  top: 23%;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 145, 190, 0.28));
+  box-shadow: 0 0 0 0.28cqw rgba(255, 255, 255, 0.28), 0 0.25cqw 0.8cqw rgba(67, 69, 132, 0.12);
+}
+
+.menu-tile__spark {
+  position: absolute;
+  z-index: 2;
+  right: 8%;
+  top: 12%;
+  font-size: calc(var(--u) * 2);
+  line-height: 1;
+  color: #ff8bb6;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.menu-tile__label {
+  position: absolute;
+  z-index: 3;
+  top: 8%;
+  left: 5%;
+  max-width: 88%;
+  padding: 0.2em 0.62em 0.24em;
+  text-align: left;
+  font-size: calc(var(--u) * 1.5);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  color: #fff;
+  background: linear-gradient(100deg, #343766, #4b4d86);
+  border-radius: 0 0.32em 0.32em 0;
+  box-shadow: 0 0.16cqw 0.35cqw rgba(22, 25, 69, 0.2);
+}
+
+.menu-tile__label::before {
+  content: "";
+  position: absolute;
+  left: -0.34em;
+  top: 0;
+  bottom: 0;
+  width: 0.34em;
+  background: #ff8db9;
+}
+
+.menu-tile--small .menu-tile__label {
+  left: 4%;
+  padding: 0.16em 0.45em 0.2em;
+  font-size: calc(var(--u) * 1.08);
+  overflow-wrap: anywhere;
+}
+
+.menu-tile__deco {
+  position: absolute;
+  z-index: 1;
+  left: 5%;
+  bottom: 6%;
+  width: 68%;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: calc(var(--u) * 2.05);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  color: rgba(71, 75, 133, 0.22);
+}
+
+.menu-tile--small .menu-tile__deco {
+  width: 80%;
+  font-size: calc(var(--u) * 1.15);
+  letter-spacing: -0.02em;
+}
+
+.menu-tile__art {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  bottom: 9%;
+  height: 58%;
+  max-width: 47%;
+  fill: #555a9c;
+  filter: drop-shadow(0 0.25cqw 0.2cqw rgba(40, 43, 94, 0.18));
+  transition: transform 0.15s;
+}
+
+.menu-tile--large .menu-tile__art {
+  height: 63%;
+  max-width: 44%;
+}
+
+.menu-tile__art .cut { fill: #f2f0fa; }
+
+.menu-tile__badge {
+  position: absolute;
+  z-index: 5;
+  top: -0.35em;
+  right: -0.35em;
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  font-size: calc(var(--u) * 1.1);
+  line-height: 1;
+  font-weight: 900;
+  color: var(--color-white);
+  background: var(--color-pink);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0.12cqw 0.35cqw rgba(30, 32, 78, 0.25);
+}
+
+.menu-tile__soon {
+  position: absolute;
+  z-index: 4;
+  left: 7%;
+  bottom: 8%;
+  padding: 0.22em 0.65em;
+  font-size: calc(var(--u) * 1);
+  font-weight: 800;
+  color: #5b5d8f;
+  background: rgba(255, 255, 255, 0.76);
+  border-radius: 999px;
+}
+
+.menu-tile:enabled:hover {
+  filter: brightness(1.045) drop-shadow(0 0.4cqw 0.55cqw rgba(10, 13, 44, 0.24));
+  transform: translateY(-0.16cqw);
+}
+
+.menu-tile:enabled:hover .menu-tile__face {
+  border-color: #fff;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 0.16cqw rgba(255, 143, 190, 0.58),
+    0 0.3cqw 0.7cqw rgba(11, 16, 51, 0.2);
+}
+
+.menu-tile:enabled:hover .menu-tile__art {
+  transform: scale(1.08) translateY(-3%);
+}
+
+.menu-tile:enabled:active {
+  filter: brightness(0.95);
+  transform: scale(0.975);
+}
+
+.menu-tile:disabled {
+  opacity: 0.62;
+  filter: grayscale(0.18);
+}
+
+.menu-tile:focus-visible {
+  outline: 3px solid var(--color-aqua);
+  outline-offset: 3px;
+  border-radius: calc(var(--u) * 0.8);
+}
+
+/* ---- close button ---- */
+
+.menu-close {
+  position: absolute;
+  top: 1.7cqh;
+  right: 1.55cqw;
+  display: grid;
+  place-items: center;
+  width: max(38px, calc(var(--u) * 3.65));
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(20, 24, 66, 0.52));
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 50%;
+  box-shadow: 0 0.2cqw 0.65cqw rgba(8, 12, 42, 0.24), inset 0 1px rgba(255, 255, 255, 0.2);
+  transition: transform 0.1s, background 0.15s;
+}
+
+.menu-close svg {
+  width: 70%;
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.menu-close:hover { background: rgba(255, 139, 185, 0.85); }
+.menu-close:active { transform: scale(0.85); }
+
+/* ---- tile colour accents ---- */
+
+.menu-tile[data-menu-id="locations"] .menu-tile__face, .menu-tile[data-menu-id="projects"] .menu-tile__face { background: linear-gradient(145deg, #e9f8ff, #dceafa 72%, #e9e4fa); }
+.menu-tile[data-menu-id="profile"] .menu-tile__face, .menu-tile[data-menu-id="stories"] .menu-tile__face { background: linear-gradient(145deg, #fff0f5, #f6e1ef 72%, #eee5fb); }
+.menu-tile[data-menu-id="characters"] .menu-tile__face, .menu-tile[data-menu-id="github"] .menu-tile__face { background: linear-gradient(145deg, #f0edff, #e4e1fa 72%, #e4edff); }
+.menu-tile[data-menu-id="library"] .menu-tile__face, .menu-tile[data-menu-id="documents"] .menu-tile__face { background: linear-gradient(145deg, #fff8e9, #f5eddb 72%, #e9eafa); }
+.menu-tile[data-menu-id="shop"] .menu-tile__face { background: linear-gradient(145deg, #fff0f7, #f9dce9 72%, #e9e2fa); }
+.menu-tile[data-menu-id="achievements"] .menu-tile__face, .menu-tile[data-menu-id="notifications"] .menu-tile__face { background: linear-gradient(145deg, #e8fbf7, #d9f2ef 72%, #e4eafa); }
+.menu-tile[data-menu-id="inventory"] .menu-tile__face, .menu-tile[data-menu-id="save"] .menu-tile__face { background: linear-gradient(145deg, #fff8e9, #f5eddf 72%, #e9eafa); }
+.menu-tile[data-menu-id="settings"] .menu-tile__face, .menu-tile[data-menu-id="home"] .menu-tile__face { background: linear-gradient(145deg, #f0f0ff, #e3e5f7 72%, #e9e4fa); }
+
+.menu-tile[data-menu-id="locations"] .menu-tile__art { fill: #3d9fbd; }
+.menu-tile[data-menu-id="profile"] .menu-tile__art { fill: #d56f9f; }
+.menu-tile[data-menu-id="characters"] .menu-tile__art { fill: #7772c8; }
+.menu-tile[data-menu-id="library"] .menu-tile__art { fill: #bd8b4c; }
+.menu-tile[data-menu-id="shop"] .menu-tile__art { fill: #d65d9c; }
+.menu-tile[data-menu-id="achievements"] .menu-tile__art { fill: #36a89d; }
+.menu-tile[data-menu-id="inventory"] .menu-tile__art { fill: #bd9148; }
+.menu-tile[data-menu-id="projects"] .menu-tile__art { fill: #458fb5; }
+.menu-tile[data-menu-id="settings"] .menu-tile__art { fill: #6d73b4; }
+.menu-tile[data-menu-id="save"] .menu-tile__art { fill: #b78a4e; }
+.menu-tile[data-menu-id="notifications"] .menu-tile__art { fill: #d56f9f; }
+.menu-tile[data-menu-id="github"] .menu-tile__art { fill: #555a83; }
+.menu-tile[data-menu-id="stories"] .menu-tile__art { fill: #d16e99; }
+.menu-tile[data-menu-id="documents"] .menu-tile__art { fill: #b38c50; }
+.menu-tile[data-menu-id="home"] .menu-tile__art { fill: #6671bd; }
+
+/* ---- tablet and smaller landscape: keep the tile hierarchy, tighten spacing ---- */
+
+@media (orientation: landscape) and (max-height: 700px) {
+  .menu-panel { padding: 6.4cqh 2cqw 5.4cqh; }
+  .menu-grid, .menu-row { gap: 0.7cqw; }
+  .menu-tile__label { font-size: calc(var(--u) * 1.38); }
+  .menu-tile--small .menu-tile__label { font-size: calc(var(--u) * 1.04); }
+  .menu-tile__deco { font-size: calc(var(--u) * 1.8); }
+  .menu-tile--small .menu-tile__deco { font-size: calc(var(--u) * 1.05); }
+}
+
+/* ---- phones held sideways ---- */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .menu-panel { padding: 5.4cqh 1.6cqw 5.2cqh; }
+  .menu-grid, .menu-row { gap: 0.66cqw; }
+  .menu-tile__label {
+    top: 7%;
+    left: 4%;
+    padding: 0.14em 0.42em 0.18em;
+    font-size: calc(var(--u) * 1.22);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  .menu-tile--small .menu-tile__label {
+    left: 3%;
+    padding: 0.12em 0.3em 0.16em;
+    font-size: calc(var(--u) * 0.92);
+    letter-spacing: 0;
+  }
+  .menu-tile__deco { bottom: 5%; font-size: calc(var(--u) * 1.42); }
+  .menu-tile--small .menu-tile__deco { width: 82%; font-size: calc(var(--u) * 0.86); }
+  .menu-tile__art { right: 5%; bottom: 10%; height: 48%; }
+  .menu-tile--large .menu-tile__art { height: 56%; }
+  .menu-tile__orb { top: 26%; width: 38%; }
+  .menu-tile__spark { display: none; }
+  .menu-close { top: 1.2cqh; right: 1.2cqw; }
+}
+
+/* ---- portrait: the panel becomes a near-full-width sheet; rows keep their shape ---- */
+
+@media (orientation: portrait) {
+  .menu-panel {
+    width: min(94%, 620px);
+    padding: 66px 12px 20px;
+    overflow-y: auto;
+    border-left: 0;
+    border-radius: 0 0 0 22px;
+    background:
+      radial-gradient(ellipse at 90% 6%, rgba(119, 130, 221, 0.3), transparent 40%),
+      linear-gradient(145deg, rgba(39, 43, 91, 0.88), rgba(42, 42, 88, 0.86));
+    box-shadow: -8px 8px 30px rgba(13, 17, 49, 0.24);
+  }
+  .menu-grid { flex: none; width: 100%; height: max-content; margin-block: auto; gap: 9px; }
+  .menu-row, .menu-row--tall { flex: none; height: clamp(78px, 11.2vh, 112px); gap: 9px; }
+  .menu-row--tall { height: clamp(100px, 14vh, 132px); }
+  .menu-tile { border-radius: 9px; }
+  .menu-tile__label { top: 8%; font-size: clamp(10px, 2.5vw, 13px); }
+  .menu-tile--small .menu-tile__label {
+    left: 3%;
+    max-width: 94%;
+    padding: 0.14em 0.3em 0.18em;
+    font-size: clamp(8.5px, 2.05vw, 10.5px);
+    letter-spacing: 0;
+  }
+  .menu-tile__deco { font-size: clamp(12px, 3vw, 16px); }
+  .menu-tile--small .menu-tile__deco { width: 82%; font-size: clamp(8px, 1.9vw, 10px); }
+  .menu-tile__art { height: 48%; }
+  .menu-tile--large .menu-tile__art { height: 56%; }
+  .menu-tile__orb { right: 9%; width: 40%; }
+  .menu-close { top: 10px; right: 10px; }
+}

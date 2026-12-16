@@ -1,0 +1,213 @@
+/* Loaded last. Desktop needs nothing from here. */
+.world,
+.world__scene {
+  position: absolute;
+  inset: 0;
+}
+
+.stage[data-covered="true"] .home-screen * {
+  animation-play-state: paused;
+}
+
+/* ---- phones held sideways: same layout, larger interface ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --u: 1.3cqw;
+  }
+
+  .npc {
+    --npc-height: calc(var(--npc-scale, 1) * 40cqh);
+  }
+
+  .npc__new-tag {
+    bottom: 0;
+  }
+
+  .hint-bubble,
+  .event-banner__description {
+    display: none;
+  }
+
+  .event-banner {
+    width: calc(var(--u) * 17);
+  }
+
+  .screen-frame__header {
+    padding-block: calc(var(--u) * 0.6);
+  }
+
+  .screen-frame__content {
+    padding: calc(var(--u) * 1) calc(var(--u) * 2);
+  }
+}
+
+/* ---- portrait: the stage fills the window and controls are rearranged ---- */
+@media (orientation: portrait) {
+  :root {
+    --u: min(2.5cqw, 12px);
+  }
+
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .world {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .world__scene {
+    right: auto;
+    width: max(100%, calc(100cqh * 16 / 9));
+  }
+
+  .npc {
+    --npc-height: calc(var(--npc-scale, 1) * 23cqh);
+  }
+
+  /* HUD: profile and shortcuts at the top, currency underneath the profile. */
+  .hud {
+    inset: calc(var(--u) * 1) calc(var(--u) * 1) auto;
+  }
+
+  .icon-button {
+    width: calc(var(--u) * 4.6);
+    height: calc(var(--u) * 4.6);
+  }
+
+  .currency-pill:not(.currency-pill--inline) {
+    top: calc(var(--u) * 5.6);
+    left: 0;
+    transform: none;
+  }
+
+  .hint-bubble {
+    top: calc(var(--u) * 10.4);
+  }
+
+  .location-label {
+    top: calc(var(--u) * 17.5);
+  }
+
+  .toast {
+    top: calc(var(--u) * 32);
+    width: max-content;
+    max-width: 90%;
+  }
+
+  .bottom-nav {
+    inset: auto calc(var(--u) * 1) calc(var(--u) * 1);
+    justify-content: space-between;
+    padding: calc(var(--u) * 0.5);
+    transform: none;
+  }
+
+  .bottom-nav__item {
+    flex: 1;
+    flex-direction: column;
+    padding: calc(var(--u) * 0.8) 0;
+    font-size: calc(var(--u) * 1.25);
+  }
+
+  .event-banner {
+    left: calc(var(--u) * 1);
+    top: calc(var(--u) * 21.5);
+    bottom: auto;
+    width: calc(var(--u) * 24);
+  }
+
+  .dialog-box {
+    width: 92%;
+    min-height: calc(var(--u) * 14);
+  }
+
+  /* Panels */
+  .modal {
+    width: 88%;
+  }
+
+  .screen-frame__header {
+    padding: calc(var(--u) * 1);
+  }
+
+  .screen-frame__title {
+    font-size: calc(var(--u) * 2);
+    text-align: center;
+  }
+
+  .screen-frame__content {
+    padding: calc(var(--u) * 1.6);
+  }
+
+  .location-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-bar {
+    flex-wrap: wrap;
+  }
+
+  .archive-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .show-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .show-search {
+    width: 100%;
+  }
+
+  .show-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .show-jacket {
+    max-height: 36cqh;
+  }
+
+  .show-jacket__art,
+  .show-jacket__description {
+    display: none;
+  }
+
+  .story-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .story-list {
+    max-height: 22cqh;
+  }
+
+  .document__page {
+    padding: calc(var(--u) * 1.6);
+  }
+
+  .banner-view {
+    grid-template-columns: 1fr;
+  }
+
+  .reward-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .reward-row__text {
+    grid-column: 1 / -1;
+  }
+
+  .settings-row strong {
+    font-size: calc(var(--u) * 1.7);
+  }
+}

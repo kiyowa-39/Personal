@@ -1,0 +1,120 @@
+/* Design tokens and the fixed 16:9 stage. All sizes inside the stage use cqw/cqh,
+   so the whole interface scales together with the stage. */
+:root {
+  /* Interface unit: 1% of the stage width on desktop, larger on small screens (see responsive.css). */
+  --u: 1cqw;
+  --color-navy: #25264f;
+  --color-navy-soft: #414477;
+  --color-indigo: #5559a5;
+  --color-cyan: #36d6d0;
+  --color-aqua: #8cf1e8;
+  --color-pink: #ff78ad;
+  --color-lavender: #b9a8f4;
+  --color-yellow: #ffe27a;
+  --color-white: #ffffff;
+  --color-ink: #24264d;
+  --color-danger: #e5486b;
+  --font-main: "Avenir Next", "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
+  --panel-glass: rgba(40, 43, 91, 0.88);
+  --panel-line: rgba(255, 255, 255, 0.78);
+  --shadow-soft: 0 calc(var(--u) * 0.35) calc(var(--u) * 1.1) rgba(12, 16, 48, 0.38);
+  --shadow-pop: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.8) rgba(12, 16, 48, 0.34);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(circle at 50% 40%, #2a315f, #0f1330);
+  font-family: var(--font-main);
+  color: var(--color-ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,
+[role="button"],
+.icon-button,
+.bottom-nav__item,
+.menu-tile {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+::selection {
+  color: #171a43;
+  background: rgba(140, 241, 232, 0.8);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: max(2px, calc(var(--u) * 0.25)) solid var(--color-aqua);
+  outline-offset: max(2px, calc(var(--u) * 0.2));
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+/* The stage keeps a 16:9 shape and is centred; extra window space becomes letterbox bars. */
+#root {
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, 100vh * 16 / 9);
+  height: min(100vh, 100vw * 9 / 16);
+  container-type: size;
+  overflow: hidden;
+  background: #111636;
+}
+
+/* ---- motion settings (written to <html> by the settings system) ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-animation-quality="low"] .npc__body {
+  animation: none;
+}
