@@ -6,6 +6,7 @@ import { backgroundData } from "./backgrounds";
 import { bannerData } from "./banners";
 import { cardData } from "./cards";
 import { characterData } from "./characters";
+import { conversationData } from "./conversations";
 import { eventData } from "./events";
 import { giftData } from "./gifts";
 import { locationData } from "./locations";
@@ -31,6 +32,7 @@ describe("sample content data", () => {
       gifts: giftData,
       cards: cardData,
       banners: bannerData,
+      conversations: conversationData,
     },
     warn,
   );

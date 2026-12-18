@@ -2,23 +2,23 @@ import type { Card } from "../types";
 
 /**
  * Every collectible card. The banners in banners.ts decide which cards can be drawn.
- * Add the image to public/assets/cards/ and reference it here. Sample content.
+ * Add the image to public/assets/cards/ and reference it here.
  */
 export const cardData: Card[] = [
   // 1 star
-  { id: "card_mika_greeting", name: "Morning Greeting", rarity: 1, characterId: "npc_mika", image: "assets/cards/card_mika_greeting.svg" },
-  { id: "card_rin_corner", name: "Quiet Corner", rarity: 1, characterId: "npc_rin", image: "assets/cards/card_rin_corner.svg" },
-  { id: "card_hana_patrol", name: "Hallway Patrol", rarity: 1, characterId: "npc_hana", image: "assets/cards/card_hana_patrol.svg" },
-  { id: "card_kei_break", name: "Study Break", rarity: 1, characterId: "npc_kei", image: "assets/cards/card_kei_break.svg" },
+  { id: "card_rowlet_hoot", name: "Morning Hoot", rarity: 1, characterId: "npc_rowlet", image: "assets/cards/card_rowlet_hoot.png" },
+  { id: "card_sprigatito_nap", name: "Sunbeam Nap", rarity: 1, characterId: "npc_sprigatito", image: "assets/cards/card_sprigatito_nap.png" },
+  { id: "card_popplio_bubbles", name: "Bubble Trick", rarity: 1, characterId: "npc_popplio", image: "assets/cards/card_popplio_bubbles.png" },
+  { id: "card_reimu_tea", name: "Tea Break", rarity: 1, characterId: "npc_reimu_hakurei", image: "assets/cards/card_reimu_tea.png" },
   // 2 stars
-  { id: "card_sora_walk", name: "Courtyard Walk", rarity: 2, characterId: "npc_sora", image: "assets/cards/card_sora_walk.svg" },
-  { id: "card_mika_afterschool", name: "After School", rarity: 2, characterId: "npc_mika", image: "assets/cards/card_mika_afterschool.svg" },
-  { id: "card_kei_notes", name: "Notebook Notes", rarity: 2, characterId: "npc_kei", image: "assets/cards/card_kei_notes.svg" },
+  { id: "card_sparkle_ribbon", name: "Ribbon Day", rarity: 2, characterId: "npc_sparkle", image: "assets/cards/card_sparkle_ribbon.png" },
+  { id: "card_v1_patrol", name: "Street Patrol", rarity: 2, characterId: "npc_v1", image: "assets/cards/card_v1_patrol.png" },
+  { id: "card_shy_rowlet_peek", name: "Peek-a-Hoo", rarity: 2, characterId: "npc_shy_rowlet", image: "assets/cards/card_shy_rowlet_peek.png" },
   // 3 stars
-  { id: "card_rin_tree", name: "Under the Tree", rarity: 3, characterId: "npc_rin", image: "assets/cards/card_rin_tree.svg" },
-  { id: "card_hana_duty", name: "Cleaning Duty Hero", rarity: 3, characterId: "npc_hana", image: "assets/cards/card_hana_duty.svg" },
-  { id: "card_yuu_smile", name: "Shy Smile", rarity: 3, characterId: "npc_yuu", image: "assets/cards/card_yuu_smile.svg" },
+  { id: "card_blahaj_cozy", name: "Cozy Current", rarity: 3, characterId: "npc_blahaj", image: "assets/cards/card_blahaj_cozy.png" },
+  { id: "card_nero_encore", name: "Emperor's Encore", rarity: 3, characterId: "npc_nero_claudius", image: "assets/cards/card_nero_encore.png" },
+  { id: "card_sylveon_grace", name: "Ribbon Feelers", rarity: 3, characterId: "npc_sylveon", image: "assets/cards/card_sylveon_grace.png" },
   // 4 stars
-  { id: "card_mika_sunset", name: "Sunset Promise", rarity: 4, characterId: "npc_mika", image: "assets/cards/card_mika_sunset.svg" },
-  { id: "card_sora_moon", name: "Moonlit Whisper", rarity: 4, characterId: "npc_sora", image: "assets/cards/card_sora_moon.svg" },
+  { id: "card_sparkle_finale", name: "Masked Finale", rarity: 4, characterId: "npc_sparkle", image: "assets/cards/card_sparkle_finale.png" },
+  { id: "card_sprigatito_bloom", name: "Spring in Bloom", rarity: 4, characterId: "npc_sprigatito", image: "assets/cards/card_sprigatito_bloom.png" },
 ];

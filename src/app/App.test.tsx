@@ -26,6 +26,8 @@ describe("App smoke test", () => {
   });
 
   it("does not render hidden NPCs before they are unlocked", () => {
-    expect(html).not.toContain("Talk to Yuu");
+    const hidden = gameContent.characters.filter((character) => !character.initiallyVisible);
+    expect(hidden.length).toBeGreaterThan(0);
+    for (const character of hidden) expect(html).not.toContain(`Talk to ${character.name}`);
   });
 });

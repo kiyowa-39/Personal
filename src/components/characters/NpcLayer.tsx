@@ -1,24 +1,24 @@
-import type { Character } from "../../types";
+import type { NpcView } from "../../screens/home/useNpcDirector";
 import { NpcSprite } from "./NpcSprite";
 
 interface NpcLayerProps {
-  characters: Character[];
+  views: NpcView[];
   discoveredIds: string[];
+  reducedMotion: boolean;
   onSelect: (characterId: string) => void;
 }
 
-const IDLE_DELAY_STEP_SECONDS = 0.7;
-
-/** Renders whatever characters it is given. It knows nothing about specific NPCs. */
-export function NpcLayer({ characters, discoveredIds, onSelect }: NpcLayerProps) {
+/** Renders whatever characters and actor positions it is given. It knows nothing about specific NPCs. */
+export function NpcLayer({ views, discoveredIds, reducedMotion, onSelect }: NpcLayerProps) {
   return (
     <div className="npc-layer">
-      {characters.map((character, index) => (
+      {views.map(({ character, actor }) => (
         <NpcSprite
           key={character.id}
           character={character}
+          actor={actor}
           isDiscovered={discoveredIds.includes(character.id)}
-          idleDelaySeconds={index * IDLE_DELAY_STEP_SECONDS}
+          reducedMotion={reducedMotion}
           onSelect={onSelect}
         />
       ))}

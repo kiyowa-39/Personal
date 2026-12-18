@@ -82,9 +82,51 @@ export const ShowIcon = (props: IconProps) => (
   </Svg>
 );
 
+export const MusicNoteIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M9 18V5l11-2v13" />
+    <circle cx="6" cy="18" r="3" />
+    <circle cx="17" cy="16" r="3" />
+  </Svg>
+);
+
+export const HouseIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M3 11.5L12 4l9 7.5" />
+    <path d="M5.5 10v10h13V10" />
+    <path d="M9.5 20v-6h5v6" />
+  </Svg>
+);
+
+export const ArrowLeftIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </Svg>
+);
+
 export const CrystalIcon = (props: IconProps) => (
   <Svg {...props}>
     <path d="M6 3h12l4 6-10 12L2 9z" />
     <path d="M2 9h20M9 3l-2 6 5 12M15 3l2 6-5 12" />
+  </Svg>
+);
+
+export const SpeakerIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M4 9v6h4l5 4V5L8 9z" />
+    <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+  </Svg>
+);
+
+export const SpeakerOffIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M4 9v6h4l5 4V5L8 9z" />
+    <path d="M16 9l6 6M22 9l-6 6" />
+  </Svg>
+);
+
+export const CodeIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
   </Svg>
 );

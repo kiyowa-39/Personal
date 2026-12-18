@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gameContent } from "../../data";
 import { useProgress } from "../../state/ProgressContext";
 import { isBackgroundUnlocked, selectBackground } from "../../systems/backgrounds/selectBackground";
@@ -20,10 +20,10 @@ function pickBackgroundId(
 }
 
 /**
- * Chooses a background once on load and again only when the location changes.
- * The choice is stored in state, so ordinary re-renders never pick a new one.
+ * Chooses a background once on load, again when the location changes, and sometimes when the
+ * visitor leaves the page/screen and comes back (triggered by bumping `refreshToken`).
  */
-export function useCurrentBackground(locationId: string | null): Background | null {
+export function useCurrentBackground(locationId: string | null, refreshToken = 0): Background | null {
   const { progress, setLastBackground } = useProgress();
   const [selection, setSelection] = useState(() => ({
     locationId,
@@ -41,6 +41,21 @@ export function useCurrentBackground(locationId: string | null): Background | nu
   useEffect(() => {
     if (backgroundId) setLastBackground(backgroundId);
   }, [backgroundId, setLastBackground]);
+
+  // On returning to the page/home screen, sometimes shuffle to a different unlocked background.
+  const lastRefreshRef = useRef(refreshToken);
+  useEffect(() => {
+    if (lastRefreshRef.current === refreshToken) return;
+    lastRefreshRef.current = refreshToken;
+    if (!locationId) return;
+    if (Math.random() > 0.65) return;
+    setSelection({
+      locationId,
+      backgroundId: pickBackgroundId(locationId, progress, backgroundId),
+    });
+    // Only the refresh signal should trigger a reroll; progress changes on every save.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refreshToken, locationId]);
 
   // A background pinned in Settings wins over the random choice, as long as it is still valid.
   const pinnedId = locationId ? progress.preferredBackgroundIds[locationId] : undefined;

@@ -8,6 +8,7 @@ import "./styles/menu.css";
 import "./styles/gacha.css";
 import "./styles/content.css";
 import "./styles/responsive.css";
+import "./styles/sekai.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

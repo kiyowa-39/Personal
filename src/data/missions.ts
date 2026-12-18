@@ -63,7 +63,7 @@ export const missionData: Mission[] = [
     description: "Find every interaction in every location.",
     category: "exploration",
     requirement: { type: "metric", metric: "objectsDiscovered", target: "all" },
-    reward: { crystals: 100, unlockCharacterId: "npc_yuu" },
+    reward: { crystals: 100, unlockCharacterId: "npc_shy_rowlet" },
   },
   {
     id: "explore_every_location",

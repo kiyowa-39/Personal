@@ -3,6 +3,34 @@ import type { Location } from "../types";
 /** The first entry that is unlocked by default is the starting location. */
 export const locationData: Location[] = [
   {
+    id: "scramble_crossing",
+    name: "Scramble Crossing",
+    description: "The bright city crossing where everyone meets.",
+    unlockedByDefault: true,
+    objects: [
+      {
+        id: "obj_crossing_billboard",
+        name: "Billboard",
+        position: { x: 73, y: 33 },
+        size: { width: 20, height: 24 },
+        dialogue: [
+          "The billboard cycles through bright advertisements for places you have not visited yet.",
+        ],
+      },
+      {
+        id: "obj_crossing_crosswalk",
+        name: "Crosswalk",
+        position: { x: 52, y: 63 },
+        size: { width: 28, height: 7 },
+        hidden: true,
+        dialogue: [
+          "You stand in the middle of the crossing. For a second, the whole city seems to pause.",
+          "You found a hidden interaction!",
+        ],
+      },
+    ],
+  },
+  {
     id: "school_courtyard",
     name: "School Courtyard",
     description: "Benches, a big tree, and most of the students.",

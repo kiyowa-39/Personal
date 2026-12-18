@@ -8,6 +8,9 @@ interface MenuTileProps {
 }
 
 export function MenuTile({ item, hasBadge, onSelect }: MenuTileProps) {
+  const firstLetter = item.label.charAt(0);
+  const restOfLabel = item.label.slice(1);
+
   return (
     <button
       type="button"
@@ -25,7 +28,10 @@ export function MenuTile({ item, hasBadge, onSelect }: MenuTileProps) {
         )}
         <MenuArt name={item.icon} />
       </span>
-      <span className="menu-tile__label">{item.label}</span>
+      <span className="menu-tile__label">
+        <span className="menu-tile__label-first">{firstLetter}</span>
+        {restOfLabel}
+      </span>
       {item.disabled && <span className="menu-tile__soon">Soon</span>}
       {hasBadge && <span className="menu-tile__badge" role="img" aria-label="New">!</span>}
     </button>

@@ -14,12 +14,47 @@
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   animation: fade-in 0.7s ease both;
 }
 
 .background-layer__image--fallback {
   background: linear-gradient(180deg, #8fd3ee 0%, #cfeaf6 55%, #9fb79a 55%, #7a9a78 100%);
+}
+
+/* Small, self-fading hint that the wider scene can be dragged sideways. */
+.world-pan-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 8.4);
+  z-index: 18;
+  transform: translateX(-50%);
+  padding: calc(var(--u) * 0.45) calc(var(--u) * 1.5);
+  font-size: calc(var(--u) * 1.15);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--color-white);
+  background: rgba(28, 33, 72, 0.72);
+  border: calc(var(--u) * 0.12) solid rgba(255, 255, 255, 0.35);
+  border-radius: calc(var(--u) * 1.6);
+  box-shadow: var(--shadow-soft);
+  pointer-events: none;
+  animation: world-pan-hint 9s ease both;
+}
+
+@keyframes world-pan-hint {
+  0%, 72% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+[data-reduced-motion="true"] .world-pan-hint {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-pan-hint {
+    display: none;
+  }
 }
 
 /* ---- layer 2: NPCs ---- */
@@ -44,6 +79,16 @@
   transform-origin: bottom center;
 }
 
+.npc__flip {
+  display: block;
+  transform-origin: bottom center;
+  transition: transform 0.18s ease;
+}
+
+.npc--left .npc__flip {
+  transform: scaleX(-1);
+}
+
 .npc__image {
   display: block;
   height: var(--npc-height);
@@ -52,20 +97,61 @@
   pointer-events: none;
 }
 
+.npc--walking .npc__body,
+.npc--entering .npc__body,
+.npc--exiting .npc__body {
+  animation: npc-walk 0.52s ease-in-out infinite;
+}
+
+.npc--exiting {
+  pointer-events: none;
+}
+
+/* Small ambient speech bubble above a character, using the supplied bubble artwork. */
+.npc__bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--u) * 0.25);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 21);
+  min-height: calc(var(--u) * 5.5);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 1.25) calc(var(--u) * 1.65);
+  transform: translateX(-50%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: #fff;
+  font-size: calc(var(--u) * 0.92);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+  animation: npc-bubble-pop 0.24s ease both;
+}
+
+.npc__bubble-text {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 
 .npc__new-tag {
   position: absolute;
   left: 50%;
   bottom: calc(var(--u) * -1.6);
   transform: translateX(-50%) rotate(-6deg);
-  padding: calc(var(--u) * 0.1) calc(var(--u) * 0.8);
+  padding: 0;
   font-size: calc(var(--u) * 1.4);
   font-style: italic;
   font-weight: 900;
   color: #ff3d7f;
-  background: var(--color-white);
-  border-radius: calc(var(--u) * 1);
-  box-shadow: var(--shadow-soft);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 0.4;
   animation: new-tag-bounce 1.2s ease-in-out infinite;
 }
 
@@ -456,6 +542,16 @@
 @keyframes npc-idle {
   0%, 100% { transform: translateY(0) scaleY(1); }
   50% { transform: translateY(-0.4%) scaleY(1.012); }
+}
+
+@keyframes npc-walk {
+  0%, 100% { transform: translateY(0) rotate(-1.4deg); }
+  50% { transform: translateY(-2.6%) rotate(1.4deg); }
+}
+
+@keyframes npc-bubble-pop {
+  from { opacity: 0; transform: translateX(-50%) translateY(calc(var(--u) * 0.5)) scale(0.92); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 }
 
 @keyframes new-tag-bounce {

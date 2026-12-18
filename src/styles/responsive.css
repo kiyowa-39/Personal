@@ -1,8 +1,29 @@
 /* Loaded last. Desktop needs nothing from here. */
-.world,
-.world__scene {
+.world {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.world--dragging {
+  cursor: grabbing;
+}
+
+.world__scene {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  height: 100%;
+  /* The scene is wider than the stage so characters have room to spread out.
+     Visitors drag or scroll horizontally to explore it. */
+  width: max(150%, calc(100cqh * 16 / 9 * 1.35));
 }
 
 .stage[data-covered="true"] .home-screen * {
@@ -53,15 +74,8 @@
     height: 100dvh;
   }
 
-  .world {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-  }
-
   .world__scene {
-    right: auto;
-    width: max(100%, calc(100cqh * 16 / 9));
+    width: max(150%, calc(100cqh * 16 / 9 * 1.35));
   }
 
   .npc {

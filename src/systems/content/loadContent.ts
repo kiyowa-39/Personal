@@ -4,6 +4,7 @@ import type {
   Background,
   Card,
   Character,
+  Conversation,
   GachaBanner,
   GameContent,
   GameEvent,
@@ -174,6 +175,42 @@ function cleanGifts(rawGifts: Gift[], content: GameContent, warn: ContentWarning
   }));
 }
 
+/** Keeps conversations whose location and participants exist and whose lines are spoken by a participant. */
+function cleanConversations(
+  rawConversations: Conversation[],
+  locations: Location[],
+  characters: Character[],
+  warn: ContentWarning,
+): Conversation[] {
+  const locationIds = new Set(locations.map((location) => location.id));
+  const characterIds = new Set(characters.map((character) => character.id));
+  return removeDuplicateIds(rawConversations, "conversation", warn).filter((conversation) => {
+    if (!locationIds.has(conversation.location)) {
+      warn(`Conversation "${conversation.id}" uses unknown location "${conversation.location}".`);
+      return false;
+    }
+    const participants = conversation.participants;
+    if (
+      !Array.isArray(participants) ||
+      participants.length !== 2 ||
+      participants.some((id) => !characterIds.has(id))
+    ) {
+      warn(`Conversation "${conversation.id}" needs two known character ids as participants.`);
+      return false;
+    }
+    const lines = conversation.lines.filter((line) => {
+      if (participants.includes(line.speaker)) return true;
+      warn(`Conversation "${conversation.id}" has a line by "${line.speaker}", who is not a participant.`);
+      return false;
+    });
+    if (lines.length === 0) {
+      warn(`Conversation "${conversation.id}" has no valid lines and was skipped.`);
+      return false;
+    }
+    return true;
+  });
+}
+
 /**
  * Cleans up hand-written content so one bad entry cannot crash the site:
  * duplicate ids, unknown location references, bad positions and empty dialogue are handled here.
@@ -253,6 +290,7 @@ export function loadContent(
     gifts: [],
     cards,
     banners,
+    conversations: cleanConversations(rawContent.conversations ?? [], locationsWithValidObjects, characters, warn),
   };
   return {
     ...world,

@@ -1,0 +1,41 @@
+{
+  "name": "Kiyo",
+  "tagline": "Student, tinkerer, and builder of small worlds.",
+  "avatar": "assets/characters/sparkle.gif",
+  "bio": [
+    "Hi, I'm Kiyo. Welcome to my interactive portfolio: explore the locations, talk to the residents, and open the Show and Story sections for my writeups and notes.",
+    "Everything here is driven by plain data files and Markdown, so new characters, places, missions and articles can be added without touching the interface code."
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "TypeScript",
+        "Python",
+        "C"
+      ]
+    },
+    {
+      "group": "Interests",
+      "items": [
+        "Web security",
+        "CTFs",
+        "Game interfaces"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/kiyowa-39"
+    },
+    {
+      "label": "Email",
+      "url": ""
+    },
+    {
+      "label": "LinkedIn",
+      "url": ""
+    }
+  ]
+}

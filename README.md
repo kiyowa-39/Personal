@@ -7,11 +7,15 @@ Most artwork and text content is original placeholder seed material meant to be 
 
 ## Make it yours first
 
-1. `src/data/profile.ts`: your name, bio, skills and links (GitHub, email and so on).
-2. `src/data/projects.ts`: your projects.
-3. `src/data/articles.ts` + `src/content/articles/`: your writeups (the three included are samples).
-4. `src/data/stories.ts` + `src/content/stories/`: your story and documents.
-5. `public/assets/`: your artwork.
+All site content is edited **only through the GitHub repository** (`kiyowa-39/Personal`). The website itself has no content editor, admin panel, upload form or write API: visitors can only read what is committed to the repository, so nobody can change the live site from the browser. Edit the files below locally or on GitHub, commit to `main`, and GitHub Pages rebuilds the site. Protect the `main` branch and keep the repository's write access limited to trusted accounts to prevent unwanted changes:
+
+1. `src/content/profile.json`: your name, bio, skills and links (GitHub, email and so on).
+2. `src/content/projects.json`: your projects.
+3. `src/content/articles.json` + `src/content/articles/`: your writeups (the three included are samples).
+4. `src/content/stories.json` + `src/content/stories/`: your story and documents.
+5. `src/content/characters.json`: NPCs, their dialogues, places and speech-bubble chatter.
+6. `src/content/conversations.json`: two-character conversations that are staged in each location.
+7. `public/assets/`: your artwork.
 
 ## Run it
 
@@ -54,14 +58,14 @@ tools/            generatePlaceholderArt.mjs, syncSekaiAssets.mjs (verified loca
 ```
 
 Rules the code follows:
-- Content lives in `src/data/`. Components only read it.
+- Content lives in `src/content/` (loaded and validated by `src/data/`). Components only read it.
 - Player data changes only through `state/progressReducer.ts`, which calls the functions in `systems/`.
-- Asset paths in data files are written **without a leading slash** (`assets/characters/mika.svg`) and resolved by `assetUrl()`, so they work on GitHub Pages.
+- Asset paths in data files are written **without a leading slash** (`assets/characters/sparkle.gif`) and resolved by `assetUrl()`, so they work on GitHub Pages.
 - The stage is a fixed 16:9 box. CSS sizes inside it use `cqw`/`cqh` (percent of stage), so everything scales together.
 
 ## Save system
 
-`src/systems/save/saveStorage.ts` is the only code that touches `localStorage` (key `sekai-portfolio-save`).
+Progress is stored by `src/systems/save/saveStorage.ts` in `localStorage` (key `sekai-portfolio-save`). `src/systems/dialogue/dialogueHistory.ts` keeps a separate local list of the dialogue sets, conversations and chatter already seen today (key `sekai-dialogue-history-v1`); it is presentation-only and cannot change any content.
 
 - Saved after every progress change; validated field by field on load, and bad fields fall back to defaults.
 - Contains: version (currently 4), player name, crystals, experience, discovered/unlocked ids, dialogue lines read per character, discovered objects, visited locations and screens, current location, last background, claimed rewards, read articles, pinned backgrounds, card collection, pull count, daily counters, settings.
@@ -76,14 +80,16 @@ Rules the code follows:
 ## How to…
 
 ### Add an NPC
-1. Put the image in `public/assets/characters/` (transparent PNG/WebP/SVG, standing figure, any size).
-2. Add an entry to `src/data/characters.ts`:
+1. Put the image in `public/assets/characters/` (transparent GIF, PNG, WebP or SVG, standing figure, any size).
+2. Add an entry to `src/content/characters.json` (quoted keys/strings, no comments):
    ```ts
    {
-     id: "npc_nina",                      // unique
-     name: "Nina",
-     sprite: "assets/characters/nina.png",
-     location: "school_courtyard",        // an id from locations.ts
+     id: "npc_rowlet",                    // unique
+     name: "Rowlet",
+     sprite: "assets/characters/rowlet_front.gif",   // normal image, always shown in the world
+     altSprite: "assets/characters/rowlet_back.gif", // optional: used while speaking if there is no GIF
+     reactionStyle: "squish",            // optional: "squish" | "spin" | "wobble" | "rocker"
+     location: "park",                    // an id from locations.ts
      position: { x: 70, y: 90, scale: 1 },
      dialogue: ["Hello!", "Nice to meet you."],
      description: "Shown in the character archive.",
@@ -92,12 +98,12 @@ Rules the code follows:
    ```
 3. Save. The NPC appears in that location and shows a "NEW!" tag until the visitor talks to them. Talking to them once adds them to the Characters archive and pays a one-time reward. Lines the visitor has read are listed on their profile.
 
-Optional fields: `personality`, and `afterDialogue: "show"` to open a screen when the conversation ends.
+Optional fields: `personality`, `pixelated: true` for pixel-art sprites, and `afterDialogue: "show"` to open a screen when the conversation ends. `sprite` is used everywhere outside dialogue; `reactionGif` (or `altSprite`/`sprite` when there is no GIF) only appears as the animated reaction sticker beside the dialogue box.
 Entries with duplicate ids, unknown locations or invalid positions are skipped with a console warning; empty dialogue gets a fallback line. A missing image shows a letter placeholder.
 
 ### Change dialogue / reposition an NPC
-Edit `dialogue` (one string per box) or `position` in `src/data/characters.ts`.
-`x` is percent from the left, `y` is percent from the top where the **feet** stand (larger = lower on screen), `scale` multiplies the default height (40% of the stage).
+Edit `dialogue` (one string per box), `dialogueSets` (extra 3-line conversations), `chatter` (short speech-bubble lines) or `position` in `src/content/characters.json`. Commit the change through GitHub to publish it.
+`x` is percent from the left, `y` is percent from the top where the **feet** stand (larger = lower on screen), `scale` multiplies the default height (40% of the stage). The scene is wider than the screen (150% on desktop and wider on portrait), so positions from `0` to `100` spread across the explorable scene; visitors drag, scroll or use the arrow keys to pan sideways.
 
 ### Add or reorder a main menu tile
 The main menu (`components/menu/`) is a right-half translucent overlay rendered from `src/data/menu.ts`. Each entry becomes one tile:
@@ -132,16 +138,26 @@ Add it to the `objects` list of a location in `src/data/locations.ts`:
 ```
 The first click records it and pays 20 crystals once. Found/total counts show on the Locations screen. Hidden objects are what the "hiddenObjectsDiscovered" mission metric counts.
 
+### NPC movement, panning and conversations
+Every character of the current location stays in the scene. Nobody is swapped out or re-entered: characters stroll around their own patch of the ground near their starting spot, show short lines in small speech bubbles, and pairs walk next to each other, face one another and chat. The world is wider than the viewport, so visitors drag with a mouse/touch, scroll the wheel or use the left/right arrow keys to pan and see the whole scene.
+
+- `chatter` (optional, in `characters.json`): short lines shown in the ambient speech bubble, e.g. `"chatter": ["Practice starts soon.", "La la la~"]`.
+- `dialogueSets` (in `characters.json`): extra 3-line sets the character can say after the first meeting. Each character has dozens of cybersec facts, random trivia and in-lore slice-of-life sets.
+- `src/content/conversations.json`: each entry has an `id`, a `location` (a location id), `participants` (exactly two character ids from that location), and `lines` (an ordered list of `{ "speaker": "<character id>", "text": "..." }`).
+- Conversations whose location or participants do not exist are skipped automatically, and lines by other speakers are dropped.
+- Talk dialogues, pair conversations and chatter remember what was already shown today (in the visitor's own browser) and skip repeats until the pool is exhausted or the local day changes.
+- Motion is skipped when **reduced motion** is on, and pauses while another full screen is open.
+
 ### Hide an NPC until unlocked
-Set `initiallyVisible: false`. The NPC appears after a mission or gift with `unlockCharacterId: "<id>"` in its reward is claimed (sample: `explore_all_objects` unlocks Yuu).
+Set `initiallyVisible: false`. The NPC appears after a mission or gift with `unlockCharacterId: "<id>"` in its reward is claimed (sample: `explore_all_objects` unlocks Shy Rowlet).
 
 ### Add a background
 1. Put a 16:9 image (about 1920×1080, WebP/JPG/SVG) in `public/assets/backgrounds/`.
-2. Add an entry to `src/data/backgrounds.ts` with a unique `id`, the `image` path, a `locationId`, and `unlockedByDefault`.
+2. Add an entry to `src/data/backgrounds.ts` (the background list itself stays in code) with a unique `id`, the `image` path, a `locationId`, and `unlockedByDefault`.
 3. Save. Locked backgrounds are picked only after a reward with `unlockBackgroundId: "<id>"` is claimed.
-Optional: `npcIds: ["npc_mika"]` limits which NPCs of the location appear on that background.
+Optional: `npcIds: ["npc_saki_tenma", "npc_honami_mochizuki"]` limits which NPCs of the location appear on that background.
 
-On each page load one unlocked background of the current location is chosen at random, never the same as last time when another exists. It changes again only when the player changes location.
+On each page load one unlocked background of the current location is chosen at random, never the same as last time when another exists. It changes again when the player changes location, and sometimes when the visitor leaves the page or returns to the home screen from another screen (unless a background is pinned in Settings).
 
 ### Change the default / starting location
 `resolveCurrentLocation()` uses the saved location, otherwise the **first location in `src/data/locations.ts` that is unlocked by default**. Reorder that list to change the start.
@@ -225,9 +241,32 @@ Crystals are only changed by `addCrystals()` and `spendCrystals()` in `systems/c
 
 ## Portfolio content
 
+### Editing content through GitHub only
+The deployed site is a static build of this repository. There is no in-site editing, upload, draft or publishing code, and the browser never talks to the GitHub API with a token. That keeps the site safe from content tampering: the only way to change text, characters, images or pages is a commit to the repository.
+
+- Edit `src/content/*.json` and `src/content/articles/`, `src/content/stories/` Markdown files (locally or through GitHub's web editor), then commit to `main`.
+- GitHub Pages rebuilds automatically from `main`; the production build also ships a restrictive Content Security Policy (see `vite.config.ts`) that blocks inline scripts and third-party script execution.
+- Keep repository write access limited to trusted collaborators and enable branch protection on `main` so changes need a reviewed pull request.
+- The browser's save data only tracks the visitor's own progress and seen-dialogue history; it never feeds content back into the site.
+
+### Add or edit a conversation
+Add an entry to `src/content/conversations.json` in the GitHub repository:
+```json
+{
+  "id": "conv_sparkle_nero_crossing",
+  "location": "scramble_crossing",
+  "participants": ["npc_sparkle", "npc_nero_claudius"],
+  "lines": [
+    { "speaker": "npc_sparkle", "text": "Planning a grand entrance?" },
+    { "speaker": "npc_nero_claudius", "text": "Umu! Every entrance is grand when I arrive!" }
+  ]
+}
+```
+Both participants must be character ids that appear in that location.
+
 ### Publish a blog entry or writeup
 1. Write `src/content/articles/my-post.md` (GitHub-flavoured Markdown: tables, code blocks, lists). Images go in `public/assets/` and are written as `![alt](assets/thumbnails/pic.png)`. Raw HTML is ignored.
-2. Add an entry to `src/data/articles.ts`:
+2. Add an entry to `src/content/articles.json`:
    ```ts
    {
      id: "my-post", title: "My post", description: "One line.",
@@ -240,23 +279,24 @@ Crystals are only changed by `addCrystals()` and `spendCrystals()` in `systems/c
 The Show screen sorts by date and builds its filter buttons from the categories in use. An article counts as read when the visitor reaches the end of it.
 
 ### Story, About, Projects
-- Story: add a Markdown file to `src/content/stories/` and an entry in `src/data/stories.ts` with `section: "personal"` or `"documents"`. The Characters tab comes from `characters.ts`.
-- About: `src/data/profile.ts`. Projects: `src/data/projects.ts`. A link with an empty `url` is hidden.
+- Story: add a Markdown file to `src/content/stories/` and an entry in `src/content/stories.json` with `section: "personal"` or `"documents"`. The Characters tab comes from `src/content/characters.json`.
+- About: `src/content/profile.json`. Projects: `src/content/projects.json`. A link with an empty `url` is hidden.
 
 ### Add an event
 Add to `src/data/events.ts`: `{ id, title, description, image?, destination, articleId?, active, startDate?, endDate? }`. `destination` is a screen name such as `"gacha"` or `"show"`; `articleId` opens that article directly.
 
 ## Settings, sound and screen sizes
 
-- Settings has sound effects, a background choice for the current location (or Random), reduced motion, animation quality and reset.
+- Settings has sound effects, a background choice for the current location (or Random), reduced motion, animation quality and reset. Content cannot be edited from Settings or anywhere on the site.
 - Sounds are synthesised in `src/systems/audio/sound.ts`; there are no audio files.
-- `--u` is the interface unit (1% of stage width on desktop). `src/styles/responsive.css` enlarges it and rearranges controls for phones. In portrait, the scene keeps its 16:9 layout and is swiped sideways.
+- `--u` is the interface unit (1% of stage width on desktop). `src/styles/responsive.css` enlarges it and rearranges controls for phones. The wider world can be dragged, scrolled or arrow-key panned in every orientation.
 - There is no "clear cached assets" button: the site has no service worker, so the browser's own cache controls apply.
 - Colours and fonts are variables at the top of `src/styles/base.css`.
 
 ## Tests
 `npm test` runs Vitest with no browser needed, including server-rendered smoke tests. Coverage:
-- Content and data: menu layout and destinations, characters, backgrounds, locations, events, missions, gifts, cards, banners, articles, stories and Live2D sheet entries (including checks that sample files exist and locked content is unlockable).
+- Content and data: menu layout and destinations, characters, backgrounds, locations, events, missions, gifts, cards, banners, articles, stories, conversations and Live2D sheet entries (including checks that sample files exist and locked content is unlockable).
+- NPC motion helpers (initial placement, wander/enter targets, conversation pair placement, walk timing) and dialogue selection (daily non-repeating rotation and history skipping).
 - Game logic: currency, character discovery, exploration, background selection, active events, mission progress and claiming (once, daily reset), gift cycles, gacha rolls (rates, featured weight, ten-pull guarantee, cost and balance handling), active-time rules and content validation.
 - State and saves: reducer actions, navigation stack, reading progress, article filtering, save/load validation, corrupted-save backup and migrations from versions 1 to 3.
 - Rendering: home, main menu, gacha, missions, gifts, characters, story, about, projects, settings and other screens render from their data.

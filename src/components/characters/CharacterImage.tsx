@@ -16,7 +16,7 @@ export function CharacterImage({ character, className = "" }: CharacterImageProp
   }
   return (
     <img
-      className={className}
+      className={`${className} ${character.pixelated ? "character-image--pixelated" : ""}`}
       src={assetUrl(character.sprite)}
       alt=""
       draggable={false}

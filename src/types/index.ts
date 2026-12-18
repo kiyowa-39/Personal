@@ -24,15 +24,31 @@ export interface NpcPosition {
   scale: number;
 }
 
+/** How a character's dialogue reaction sprite moves while they are speaking. */
+export type ReactionStyle = "squish" | "spin" | "wobble" | "rocker";
+
 export interface Character {
   id: string;
   name: string;
-  /** Path relative to the public folder, e.g. "assets/characters/mika.svg". */
+  /** Normal sprite shown in the world and everywhere outside dialogue, e.g. "assets/characters/rowlet_front.gif". */
   sprite: string;
+  /** Optional alternate normal pose, used in the archive or as a dialogue reaction for characters without a GIF. */
+  altSprite?: string;
+  /** Animated reaction GIF shown only while this character is speaking in dialogue. */
+  reactionGif?: string;
+  /** CSS animation applied to the dialogue reaction sprite. Defaults to "squish". */
+  reactionStyle?: ReactionStyle;
+  /** Keeps hard pixel edges when a small pixel-art sprite is scaled up. */
+  pixelated?: boolean;
   /** Id of the location where this character stands. */
   location: string;
   position: NpcPosition;
+  /** First dialogue shown, one string per box. */
   dialogue: string[];
+  /** Additional multi-line dialogue sets shown on later talks. */
+  dialogueSets?: string[][];
+  /** Short lines shown in little speech bubbles above the character from time to time. */
+  chatter?: string[];
   description: string;
   personality?: string;
   /** If false, the character only appears after being unlocked (for example by a mission). */
@@ -194,6 +210,8 @@ export interface ExternalLink {
 export interface Profile {
   name: string;
   tagline: string;
+  /** Optional character sprite shown in the home HUD avatar frame. */
+  avatar?: string;
   /** One string per paragraph. */
   bio: string[];
   skills: { group: string; items: string[] }[];
@@ -238,6 +256,20 @@ export interface Article {
   featured?: boolean;
 }
 
+export interface ConversationLine {
+  /** Character id of the speaker; must be one of the conversation's participants. */
+  speaker: string;
+  text: string;
+}
+
+/** A short scene between two characters in the same location. They walk next to each other to talk. */
+export interface Conversation {
+  id: string;
+  location: string;
+  participants: [string, string];
+  lines: ConversationLine[];
+}
+
 export interface GameContent {
   profile: Profile;
   projects: Project[];
@@ -251,6 +283,7 @@ export interface GameContent {
   gifts: Gift[];
   cards: Card[];
   banners: GachaBanner[];
+  conversations?: Conversation[];
 }
 
 export interface Settings {
